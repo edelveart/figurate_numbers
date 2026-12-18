@@ -14,6 +14,10 @@ module FigurateNumbers
       ModNUtils.inversion(n, mod)
     end
 
+    def first_prime_numbers(n)
+      PAdicUtils.first_n_primes(n)
+    end
+
     def padic_val(n, p)
       PAdicUtils.padic_valuation(n, p)
     end
@@ -34,11 +38,11 @@ module FigurateNumbers
       end
     end
 
-    def padic_expansion(n, p, precision = 11, reverse: false)
+    def padic_expansion(n, p, precision = 10, reverse: false)
       PAdicUtils.padic_expansion(n, p, precision, reverse)
     end
 
-    def ring_padic_expansion(seq, p, precision = 11, reverse: false)
+    def ring_padic_expansion(seq, p, precision = 10, reverse: false)
       seq.map do |delta|
         PAdicUtils.padic_expansion(delta, p, precision, reverse)
       end
@@ -46,6 +50,10 @@ module FigurateNumbers
 
     def figuratenomial(n, k, seq)
       Utils.figurate_binomial(n, k, seq)
+    end
+
+    def morita_gamma(n, p)
+      PAdicUtils.morita_gamma(n, p)
     end
   end
 end

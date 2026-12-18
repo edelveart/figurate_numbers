@@ -50,19 +50,19 @@ module FigurateNumbers
       return 0 if base_ten_number == 0 # rubocop:disable Style/NumericPredicate
 
       power = padic_valuation(base_ten_number, p)
-      1.0 / p**power
+      Rational(1, p**power)
     end
 
-    def padic_expansion(base_ten_number, p, precision = 11, reverse_trim = false) # rubocop:disable Metrics/AbcSize,Metrics/MethodLength,Style/OptionalBooleanParameter
+    def padic_expansion(base_ten_number, p, precision = 10, reverse_trim = false) # rubocop:disable Style/OptionalBooleanParameter,Metrics/AbcSize,Metrics/MethodLength
       inverse_limit_arr = []
-      (1...precision).each do |index|
+      (1..precision).each do |index|
         power = p**index
         inverse_limits = ((base_ten_number % power) + power) % power
         inverse_limit_arr << inverse_limits
       end
       p_adic_expansion_array = [inverse_limit_arr[0]]
 
-      (0...(precision - 2)).each do |index|
+      (0...(precision - 1)).each do |index|
         a1 = inverse_limit_arr[index + 1]
         a0 = inverse_limit_arr[index]
         power = p**(index + 1)
@@ -77,6 +77,19 @@ module FigurateNumbers
       else
         p_adic_expansion_array
       end
+    end
+
+    def morita_gamma(n, p)
+      raise ArgumentError, 'n must be >= 1' if n < 1
+      raise ArgumentError, 'p must be prime' unless prime?(p)
+
+      product = 1
+      (1...n).each do |j|
+        product *= j if j % p != 0
+      end
+
+      sign = n.even? ? 1 : -1
+      sign * product
     end
   end
 end

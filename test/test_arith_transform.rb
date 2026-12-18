@@ -61,7 +61,7 @@ class TestPlaneFigurateNumbers < Minitest::Test # rubocop:disable Metrics/ClassL
     f = FigurateNumbers.polygonal(8)
     arr = []
     5.times do
-      arr << ArithTransform.padic_expansion(f.next, 3, 11)
+      arr << ArithTransform.padic_expansion(f.next, 3, 10)
     end
     assert_equal([[1, 0, 0, 0, 0, 0, 0, 0, 0, 0],
                   [2, 2, 0, 0, 0, 0, 0, 0, 0, 0],
@@ -83,7 +83,7 @@ class TestPlaneFigurateNumbers < Minitest::Test # rubocop:disable Metrics/ClassL
     f = FigurateNumbers.polygonal(8)
     arr = []
     5.times do
-      arr << ArithTransform.padic_expansion(f.next, 3, 12, reverse: true)
+      arr << ArithTransform.padic_expansion(f.next, 3, 10, reverse: true)
     end
     assert_equal([[1], [2, 2], [2, 1, 0], [1, 1, 1, 1], [2, 1, 0, 2]], arr)
   end
@@ -91,7 +91,7 @@ class TestPlaneFigurateNumbers < Minitest::Test # rubocop:disable Metrics/ClassL
   def test_ring_padic_expansion_reverse
     f = FigurateNumbers.polygonal(8).take(5)
     assert_equal([[1], [2, 2], [2, 1, 0], [1, 1, 1, 1], [2, 1, 0, 2]],
-                 ArithTransform.ring_padic_expansion(f, 3, 12, reverse: true))
+                 ArithTransform.ring_padic_expansion(f, 3, 10, reverse: true))
   end
 
   def test_figuratenomial
@@ -133,5 +133,53 @@ class TestPlaneFigurateNumbers < Minitest::Test # rubocop:disable Metrics/ClassL
     assert_raises(ArgumentError) do
       ArithTransform.figuratenomial(5, 6, seq)
     end
+  end
+
+  def test_morita_gamma
+    assert_equal(-1, ArithTransform.morita_gamma(1, 3))
+    assert_equal(1, ArithTransform.morita_gamma(2, 3))
+    assert_equal(-2, ArithTransform.morita_gamma(3, 3))
+    assert_equal(2, ArithTransform.morita_gamma(4, 3))
+    assert_equal(-8, ArithTransform.morita_gamma(5, 3))
+  end
+
+  def test_morita_gamma_different_prime
+    assert_equal(-1, ArithTransform.morita_gamma(1, 5))
+    assert_equal(1, ArithTransform.morita_gamma(2, 5))
+    assert_equal(-2, ArithTransform.morita_gamma(3, 5))
+    assert_equal(6, ArithTransform.morita_gamma(4, 5))
+    assert_equal(-24, ArithTransform.morita_gamma(5, 5))
+  end
+
+  def test_morita_gamma_invalid_n
+    assert_raises(ArgumentError) do
+      ArithTransform.morita_gamma(0, 3)
+    end
+  end
+
+  def test_morita_gamma_invalid_p
+    assert_raises(ArgumentError) do
+      ArithTransform.morita_gamma(5, 4)
+    end
+  end
+
+  def test_morita_gamma_periodicity
+    p = 3
+
+    (1..10).each do |n|
+      assert_equal(
+        ArithTransform.morita_gamma(n, p) % p,
+        ArithTransform.morita_gamma(n + p, p) % p
+      )
+    end
+  end
+
+  def test_first_prime_numbers
+    assert_equal([], ArithTransform.first_prime_numbers(0))
+    assert_equal([2], ArithTransform.first_prime_numbers(1))
+    assert_equal([2, 3], ArithTransform.first_prime_numbers(2))
+    assert_equal([2, 3, 5, 7, 11], ArithTransform.first_prime_numbers(5))
+    assert_equal([2, 3, 5, 7, 11, 13, 17, 19, 23, 29],
+                 ArithTransform.first_prime_numbers(10))
   end
 end
