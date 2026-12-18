@@ -1,7 +1,7 @@
 total_sequences = 241
 require_relative 'lib/figurate_numbers/version'
 
-Gem::Specification.new do |s|
+Gem::Specification.new do |s| # rubocop:disable Gemspec/RequireMFA
   s.name        = 'figurate_numbers'
   s.version     = FigurateNumbers::VERSION
   s.summary     = "Generates #{total_sequences} infinite sequences of plane, space, and multidimensional figurate numbers"

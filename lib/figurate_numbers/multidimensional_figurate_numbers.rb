@@ -670,7 +670,7 @@ module FigurateNumbers
       (1..n.abs).each do |j|
         a += helper_centered_hypertetrahedron(k, j)
       end
-      n > 0 ? a : -a
+      n > 0 ? a : -a # rubocop:disable Style/NumericPredicate
     end
 
     private_class_method :gen_acc_helper_centered_hypertetrahedron
@@ -683,7 +683,7 @@ module FigurateNumbers
       end
     end
 
-    def gen_ext_int_double_summation(k, n)
+    def gen_ext_int_double_summation(k, n) # rubocop:disable Metrics/AbcSize
       is_positive_n = n
       n = n.abs
       t = (2 * Utils.binomial_coefficient(k, 1) * Utils.binomial_coefficient(1, 0))
@@ -693,7 +693,7 @@ module FigurateNumbers
           a += (2**(1 + i)) * Utils.binomial_coefficient(k, 1 + i) * Utils.binomial_coefficient(j, i)
         end
       end
-      is_positive_n > 0 ? (1 + t + a) : (1 + t + a) * -1
+      is_positive_n > 0 ? (1 + t + a) : (1 + t + a) * -1 # rubocop:disable Style/NumericPredicate
     end
 
     private_class_method :gen_ext_int_double_summation

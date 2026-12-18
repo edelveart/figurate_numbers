@@ -25,6 +25,12 @@ Naming/MethodParameterName:
     - p
   Enabled: true
 
+Lint/AmbiguousOperatorPrecedence:
+  Enabled: false
+
+Layout/EndOfLine:
+  Enabled: false
+
 Style/FrozenStringLiteralComment:
   Enabled: false
 

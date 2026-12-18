@@ -3,7 +3,7 @@
 require 'rake/testtask'
 
 GEM_NAME = 'figurate_numbers'
-GEMSPEC = "#{GEM_NAME}.gemspec"
+GEMSPEC = "#{GEM_NAME}.gemspec".freeze
 
 Rake::TestTask.new do |t|
   t.libs << 'test'

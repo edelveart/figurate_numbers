@@ -1,0 +1,12 @@
+# Ruby
+*.rb text eol=lf
+*.gemspec text eol=lf
+
+# Project files
+Gemfile text eol=lf
+Rakefile text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+
+# Documentation
+*.md text eol=lf
