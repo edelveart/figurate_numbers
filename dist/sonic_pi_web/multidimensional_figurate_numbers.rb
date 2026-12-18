@@ -1,5 +1,5 @@
 # ============================================================
-# Figurate Numbers v1.6.0 - Sonic Pi Web
+# Figurate Numbers v1.7.0 - Sonic Pi Web
 # Generated from: https://github.com/edelveart/figurate_numbers
 # Author: Edgar Delgado Vega
 # Bundle: multidimensional_figurate_numbers
@@ -147,19 +147,19 @@ module FigurateNumbers
       return 0 if base_ten_number == 0 # rubocop:disable Style/NumericPredicate
 
       power = padic_valuation(base_ten_number, p)
-      1.0 / p**power
+      Rational(1, p**power)
     end
 
-    def padic_expansion(base_ten_number, p, precision = 11, reverse_trim = false) # rubocop:disable Metrics/AbcSize,Metrics/MethodLength,Style/OptionalBooleanParameter
+    def padic_expansion(base_ten_number, p, precision = 10, reverse_trim = false) # rubocop:disable Style/OptionalBooleanParameter,Metrics/AbcSize,Metrics/MethodLength
       inverse_limit_arr = []
-      (1...precision).each do |index|
+      (1..precision).each do |index|
         power = p**index
         inverse_limits = ((base_ten_number % power) + power) % power
         inverse_limit_arr << inverse_limits
       end
       p_adic_expansion_array = [inverse_limit_arr[0]]
 
-      (0...(precision - 2)).each do |index|
+      (0...(precision - 1)).each do |index|
         a1 = inverse_limit_arr[index + 1]
         a0 = inverse_limit_arr[index]
         power = p**(index + 1)
@@ -174,6 +174,19 @@ module FigurateNumbers
       else
         p_adic_expansion_array
       end
+    end
+
+    def morita_gamma(n, p)
+      raise ArgumentError, 'n must be >= 1' if n < 1
+      raise ArgumentError, 'p must be prime' unless prime?(p)
+
+      product = 1
+      (1...n).each do |j|
+        product *= j if j % p != 0
+      end
+
+      sign = n.even? ? 1 : -1
+      sign * product
     end
   end
 end
@@ -374,7 +387,7 @@ module FigurateNumbers
       end
     end
 
-    def nine_dimensional_hyperoctahedron # rubocop:disable Metrics/AbcSize
+    def nine_dimensional_hyperoctahedron
       Enumerator.new do |y|
         (1..Float::INFINITY).each do |delta|
           y << (2 * delta**8 + 84 * delta**6 + 798 * delta**4 + 1636 * delta**2 + 315) * delta / 2835
@@ -382,7 +395,7 @@ module FigurateNumbers
       end
     end
 
-    def ten_dimensional_hyperoctahedron # rubocop:disable Metrics/AbcSize
+    def ten_dimensional_hyperoctahedron
       Enumerator.new do |y|
         (1..Float::INFINITY).each do |delta|
           y << (2 * delta**8 + 120 * delta**6 + 1806 * delta**4 + 7180 * delta**2 + 5067) * delta**2 / 14_175
@@ -554,7 +567,7 @@ module FigurateNumbers
       end
     end
 
-    def six_dimensional_mgonal_pyramidal(m) # rubocop:disable Metrics/AbcSize
+    def six_dimensional_mgonal_pyramidal(m)
       Enumerator.new do |y|
         (1..Float::INFINITY).each do |delta|
           y << (delta * (delta + 1) * (delta + 2) * (delta + 3) * (delta + 4) * ((m - 2) * delta - m + 8)) / 720
@@ -719,7 +732,7 @@ module FigurateNumbers
       end
     end
 
-    def ext_int_double_summation(k, n) # rubocop:disable Metrics/AbcSize
+    def ext_int_double_summation(k, n)
       t = ((2**1) * Utils.binomial_coefficient(k, 1) * Utils.binomial_coefficient(1, 0))
       a = 0
       (1..(n - 1)).each do |j|
@@ -855,7 +868,7 @@ module FigurateNumbers
       (1..n.abs).each do |j|
         a += helper_centered_hypertetrahedron(k, j)
       end
-      n > 0 ? a : -a
+      n > 0 ? a : -a # rubocop:disable Style/NumericPredicate
     end
 
 
@@ -877,7 +890,7 @@ module FigurateNumbers
           a += (2**(1 + i)) * Utils.binomial_coefficient(k, 1 + i) * Utils.binomial_coefficient(j, i)
         end
       end
-      is_positive_n > 0 ? (1 + t + a) : (1 + t + a) * -1
+      is_positive_n > 0 ? (1 + t + a) : (1 + t + a) * -1 # rubocop:disable Style/NumericPredicate
     end
 
 

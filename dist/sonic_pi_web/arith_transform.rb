@@ -1,5 +1,5 @@
 # ============================================================
-# Figurate Numbers v1.6.0 - Sonic Pi Web
+# Figurate Numbers v1.7.0 - Sonic Pi Web
 # Generated from: https://github.com/edelveart/figurate_numbers
 # Author: Edgar Delgado Vega
 # Bundle: arith_transform
@@ -95,19 +95,19 @@ module FigurateNumbers
       return 0 if base_ten_number == 0 # rubocop:disable Style/NumericPredicate
 
       power = padic_valuation(base_ten_number, p)
-      1.0 / p**power
+      Rational(1, p**power)
     end
 
-    def padic_expansion(base_ten_number, p, precision = 11, reverse_trim = false) # rubocop:disable Metrics/AbcSize,Metrics/MethodLength,Style/OptionalBooleanParameter
+    def padic_expansion(base_ten_number, p, precision = 10, reverse_trim = false) # rubocop:disable Style/OptionalBooleanParameter,Metrics/AbcSize,Metrics/MethodLength
       inverse_limit_arr = []
-      (1...precision).each do |index|
+      (1..precision).each do |index|
         power = p**index
         inverse_limits = ((base_ten_number % power) + power) % power
         inverse_limit_arr << inverse_limits
       end
       p_adic_expansion_array = [inverse_limit_arr[0]]
 
-      (0...(precision - 2)).each do |index|
+      (0...(precision - 1)).each do |index|
         a1 = inverse_limit_arr[index + 1]
         a0 = inverse_limit_arr[index]
         power = p**(index + 1)
@@ -122,6 +122,19 @@ module FigurateNumbers
       else
         p_adic_expansion_array
       end
+    end
+
+    def morita_gamma(n, p)
+      raise ArgumentError, 'n must be >= 1' if n < 1
+      raise ArgumentError, 'p must be prime' unless prime?(p)
+
+      product = 1
+      (1...n).each do |j|
+        product *= j if j % p != 0
+      end
+
+      sign = n.even? ? 1 : -1
+      sign * product
     end
   end
 end
@@ -149,6 +162,10 @@ module FigurateNumbers
       ModNUtils.inversion(n, mod)
     end
 
+    def first_prime_numbers(n)
+      PAdicUtils.first_n_primes(n)
+    end
+
     def padic_val(n, p)
       PAdicUtils.padic_valuation(n, p)
     end
@@ -169,11 +186,11 @@ module FigurateNumbers
       end
     end
 
-    def padic_expansion(n, p, precision = 11, reverse: false)
+    def padic_expansion(n, p, precision = 10, reverse: false)
       PAdicUtils.padic_expansion(n, p, precision, reverse)
     end
 
-    def ring_padic_expansion(seq, p, precision = 11, reverse: false)
+    def ring_padic_expansion(seq, p, precision = 10, reverse: false)
       seq.map do |delta|
         PAdicUtils.padic_expansion(delta, p, precision, reverse)
       end
@@ -181,6 +198,10 @@ module FigurateNumbers
 
     def figuratenomial(n, k, seq)
       Utils.figurate_binomial(n, k, seq)
+    end
+
+    def morita_gamma(n, p)
+      PAdicUtils.morita_gamma(n, p)
     end
   end
 end

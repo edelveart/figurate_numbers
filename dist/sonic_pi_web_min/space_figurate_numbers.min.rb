@@ -1,4 +1,4 @@
-# Figurate Numbers v1.6.0 - Sonic Pi Web
+# Figurate Numbers v1.7.0 - Sonic Pi Web
 # Source: https://github.com/edelveart/figurate_numbers
 # Author: Edgar Delgado Vega
 # Bundle: space_figurate_numbers
