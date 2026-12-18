@@ -21,6 +21,7 @@ BUNDLES = {
   ],
 
   'arith_transform' => [
+    'utils/utils.rb',
     'utils/modn_utils.rb',
     'utils/padic_utils.rb',
     'arith_transform.rb'
