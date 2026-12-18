@@ -360,14 +360,16 @@ Download a bundle, load the `.rb` file into a free buffer using the **`+`** butt
 <summary>Arithmetic Transformations</summary>
 
 1. `ArithTransform.figuratenomial(n, k, seq)`
-2. `ArithTransform.padic_val(n, p)`
-3. `ArithTransform.ring_padic_val(seq, p)`
-4. `ArithTransform.padic_norm(n, p)`
-5. `ArithTransform.ring_padic_norm(seq, p)`
-6. `ArithTransform.padic_expansion(n, p, precision = 11, reverse: false)`
-7. `ArithTransform.ring_padic_expansion(seq, p, precision = 11, reverse: false)`
-8. `ArithTransform.n_residue(n, pow, mod)`
-9. `ArithTransform.pc_inversion(n, mod)`
+2. `ArithTransform.morita_gamma(n, p)`
+3. `ArithTransform.first_prime_numbers(n)`
+4. `ArithTransform.padic_val(n, p)`
+5. `ArithTransform.ring_padic_val(seq, p)`
+6. `ArithTransform.padic_norm(n, p)`
+7. `ArithTransform.ring_padic_norm(seq, p)`
+8. `ArithTransform.padic_expansion(n, p, precision = 11, reverse: false)`
+9. `ArithTransform.ring_padic_expansion(seq, p, precision = 11, reverse: false)`
+10. `ArithTransform.n_residue(n, pow, mod)`
+11. `ArithTransform.pc_inversion(n, mod)`
 </details>
 
 ## Book Errata
