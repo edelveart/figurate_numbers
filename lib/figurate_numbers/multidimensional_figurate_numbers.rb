@@ -187,7 +187,7 @@ module FigurateNumbers
       end
     end
 
-    def nine_dimensional_hyperoctahedron # rubocop:disable Metrics/AbcSize
+    def nine_dimensional_hyperoctahedron
       Enumerator.new do |y|
         (1..Float::INFINITY).each do |delta|
           y << (2 * delta**8 + 84 * delta**6 + 798 * delta**4 + 1636 * delta**2 + 315) * delta / 2835
@@ -195,7 +195,7 @@ module FigurateNumbers
       end
     end
 
-    def ten_dimensional_hyperoctahedron # rubocop:disable Metrics/AbcSize
+    def ten_dimensional_hyperoctahedron
       Enumerator.new do |y|
         (1..Float::INFINITY).each do |delta|
           y << (2 * delta**8 + 120 * delta**6 + 1806 * delta**4 + 7180 * delta**2 + 5067) * delta**2 / 14_175
@@ -367,7 +367,7 @@ module FigurateNumbers
       end
     end
 
-    def six_dimensional_mgonal_pyramidal(m) # rubocop:disable Metrics/AbcSize
+    def six_dimensional_mgonal_pyramidal(m)
       Enumerator.new do |y|
         (1..Float::INFINITY).each do |delta|
           y << (delta * (delta + 1) * (delta + 2) * (delta + 3) * (delta + 4) * ((m - 2) * delta - m + 8)) / 720
@@ -533,7 +533,7 @@ module FigurateNumbers
       end
     end
 
-    def ext_int_double_summation(k, n) # rubocop:disable Metrics/AbcSize
+    def ext_int_double_summation(k, n)
       t = ((2**1) * Utils.binomial_coefficient(k, 1) * Utils.binomial_coefficient(1, 0))
       a = 0
       (1..(n - 1)).each do |j|
@@ -683,7 +683,7 @@ module FigurateNumbers
       end
     end
 
-    def gen_ext_int_double_summation(k, n) # rubocop:disable Metrics/AbcSize
+    def gen_ext_int_double_summation(k, n)
       is_positive_n = n
       n = n.abs
       t = (2 * Utils.binomial_coefficient(k, 1) * Utils.binomial_coefficient(1, 0))
