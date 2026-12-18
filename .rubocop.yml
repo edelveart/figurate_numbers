@@ -1,5 +1,12 @@
 AllCops:
   TargetRubyVersion: 3.4
+  NewCops: enable
+  SuggestExtensions: false
+  Exclude:
+    - "dist/**/*"
+    - "vendor/**/*"
+    - "tmp/**/*"
+    - "coverage/**/*"
 
 Naming/MethodParameterName:
   AllowedNames:
