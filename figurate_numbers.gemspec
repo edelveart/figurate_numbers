@@ -5,7 +5,7 @@ Gem::Specification.new do |s|
   s.name        = 'figurate_numbers'
   s.version     = FigurateNumbers::VERSION
   s.summary     = "Generates #{total_sequences} infinite sequences of plane, space, and multidimensional figurate numbers"
-  s.description = "Generates #{total_sequences} infinite sequences of plane, space, and multidimensional figurate numbers based on the book ‘Figurate Numbers’ (2012) by Elena Deza and Michel Deza. The methods are implemented using the Enumerator class and are designed for use in your math projects or in Sonic Pi."
+  s.description = "Generates #{total_sequences} infinite sequences of plane, space, and multidimensional figurate numbers based on the book 'Figurate Numbers' (2012) by Elena Deza and Michel Deza. The methods are implemented using the Enumerator class and are designed for use in your math projects or in Sonic Pi."
   s.authors     = ['Edgar Armando Delgado Vega']
   s.files       = Dir['lib/**/*']
   s.require_paths = ['lib']
@@ -17,8 +17,7 @@ Gem::Specification.new do |s|
     'homepage_uri' => s.homepage
   }
 
-  s.required_ruby_version = '>= 2.0.0'
-
+  s.required_ruby_version = '>= 3.4'
   s.extra_rdoc_files = Dir['README.md', 'LICENSE']
   s.rdoc_options += [
     '--main', 'README.md',
